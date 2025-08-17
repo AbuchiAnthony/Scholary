@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+ 
+<meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+ 
+ <title></title>
+  
+
+  <!-- HTML -->
+ 
+ 
+
+  <!-- Custom Styles -->
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+  <div class="container">
+    <h1>Admin Login</h1>
+    <form id="signup-form">
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-auth.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-database.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDE6Nnx46BnLkImoh_a8CidpcVJfjG7ffA",
+      authDomain: "schoolportal-3f20c.firebaseapp.com",
+      projectId: "schoolportal-3f20c",
+      storageBucket: "schoolportal-3f20c.appspot.com",
+      messagingSenderId: "935329171440",
+      appId: "1:935329171440:web:594bdbab4cd5ea9d113f35",
+      databaseURL: "https://schoolportal-3f20c-default-rtdb.firebaseio.com"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // Sign up form handler
+    const form = document.getElementById("signup-form");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const school = document.getElementById("school").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!school || !email || !password) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const schoolId = school.toLowerCase().replace(/\s/g, "_");
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          // Save to database
+          const uid = userCredential.user.uid;
+          return set(ref(db, `schools/${schoolId}/admin`), {
+            email,
+            school,
+            uid
+          });
+        })
+        .then(() => {
+          localStorage.setItem("schoolId", schoolId);
+          localStorage.setItem("schoolName", school);
+          alert("Sign up successful!");
+          window.location.href = "adminlogin.html";
+        })
+        .catch((error) => {
+          alert("Error: " + error.message);
+        });
+    });
+  </script>
+
+
+</body>
+</html>

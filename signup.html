@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Scholary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Sign Up</h1>
+    <form id="signup-form">
+      <input type="text" id="school" placeholder="School Name" />
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a href="adminlogin.html">Sign In</a></p>
+    </form>
+  </div>
+  <script type="module">
+  // Import from Google CDN (these should load correctly)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-app.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDE6Nnx46BnLkImoh_a8CidpcVJfjG7ffA",
+    authDomain: "schoolportal-3f20c.firebaseapp.com",
+    databaseURL: "https://schoolportal-3f20c-default-rtdb.firebaseio.com",
+    projectId: "schoolportal-3f20c",
+    storageBucket: "schoolportal-3f20c.appspot.com",
+    messagingSenderId: "935329171440",
+    appId: "1:935329171440:web:594bdbab4cd5ea9d113f35"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const form = document.querySelector("form");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const school = form.querySelector("input[placeholder='School Name']").value.trim();
+    const email = form.querySelector("input[placeholder='Email']").value.trim();
+    const password = form.querySelector("input[placeholder='Password']").value.trim();
+
+    if (!school || !email || !password) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    const schoolId = school.toLowerCase().replace(/\s/g, "_");
+
+    set(ref(db, `users/${schoolId}/admin`), {
+      email: email,
+      password: password,
+      school: school
+    })
+    .then(() => {
+      localStorage.setItem("schoolId", schoolId);
+      localStorage.setItem("schoolName", school);
+      alert("Signup successful! Now login.");
+      window.location.href = "adminlogin.html";
+    })
+    .catch((error) => {
+      alert("Error: " + error.message);
+    });
+  });
+</script>
+
+</body>
+</html>

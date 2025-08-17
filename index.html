@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - Scholary</title>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Scho<span>lary</span></h2>
+      <ul>
+        <li class="active" onclick="loadContent('overview',event)">Dashboard</li>
+        <li onclick="loadContent('students',event)">Students</li>
+        <li onclick="loadContent('results',event)">Results</li>
+        <li onclick="loadContent('fees',event)">Fees</li>
+        <li onclick="loadContent('announcements',event)">Announcements</li>
+        <li onclick="loadContent ('logout',event)">Log out</li>
+      </ul>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <h1>Welcome Admin</h1>
+    </main>
+  </div>
+
+<script>
+  function loadContent(section, event) {
+    const main = document.getElementById("main-content");
+
+    // Highlight the active tab
+    const items = document.querySelectorAll(".sidebar li");
+    items.forEach(item => item.classList.remove("active"));
+    event.target.classList.add("active");
+
+    // Map section to file names
+    const fileMap = {
+      overview: "overview.html",
+      students: "students.html",
+      results: "results.html", // 👈 your result page
+      fees: "fees.html",
+      announcements: "announcements.html",
+      logout: "adminlogin.html"
+    };
+
+    const file = fileMap[section];
+    if (file) {
+      fetch(file)
+        .then(response => {
+          if (!response.ok) throw new Error("File not found");
+          return response.text();
+        })
+        .then(html => {
+          main.innerHTML = html;
+        })
+        .catch(error => {
+          main.innerHTML = `<p>Error loading section: ${error.message}</p>`;
+        });
+    } else {
+      main.innerHTML = `<h1>Welcome Admin</h1><p>Select a menu to manage your school.</p>`;
+    }
+  }
+  function loadContent(section) {
+  fetch(`${section}.html`)
+    .then(res => res.text())
+    .then(html => {
+      const main = document.getElementById("main-content");
+      main.innerHTML = html;
+
+      // If it's the student page, load the JS
+      if (section === "students") {
+        const script = document.createElement("script");
+        script.src = "students.js";
+        script.defer = true;
+        document.body.appendChild(script);
+      }
+    });
+}
+</script>
+    
+</body>
+</html>

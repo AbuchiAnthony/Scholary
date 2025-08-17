@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result Sheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    #result-sheet {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #000;
+    }
+
+    input[type="text"], input[type="date"] {
+      border: none;
+      border-bottom: 1px solid #000;
+      outline: none;
+      font-size: 16px;
+      padding: 2px 5px;
+      width: 250px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 8px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="result-sheet">
+  <div style="text-align: center;">
+    <img src="school-logo.png" alt="Logo" width="60">
+    <h2>Bright Future Academy</h2>
+    <p><strong>2nd Term Report Sheet</strong></p>
+  </div>
+
+  <p>Pupil's Name: <input type="text" id="pupilName"></p>
+  <p>Class: <input type="text" id="className"></p>
+  <p>Name of Teacher: <input type="text" id="teacherName"></p>
+
+  <table id="result-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>CA</th>
+        <th>Exam</th>
+        <th>Total</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody id="results-body">
+      <!-- JS will add rows here -->
+    </tbody>
+  </table>
+
+  <p>Teacher's Remark: <input type="text" style="width: 90%;"></p>
+  <p>Proprietor's Remark: <input type="text" style="width: 90%;"></p>
+  <p>Next Term Begins: <input type="date"></p>
+
+  <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+    <p>Teacher’s Signature: ___________________</p>
+    <p>Proprietor’s Signature: __________________</p>
+  </div>
+
+  <button onclick="addSubject()">+ Add Subject</button>
+  <button onclick="downloadPDF()">Download as PDF</button>
+</div>
+
+<!-- Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+  function getGrade(total) {
+    if (total >= 70) return "A";
+    if (total >= 60) return "B";
+    if (total >= 50) return "C";
+    if (total >= 40) return "D";
+    return "F";
+  }
+
+  function displaySubjects() {
+    const tbody = document.getElementById("results-body");
+    tbody.innerHTML = ""; // Clear previous rows
+
+    subjects.forEach(item => {
+      const total = item.ca + item.exam;
+      const grade = getGrade(total);
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.subject}</td>
+        <td>${item.ca}</td>
+        <td>${item.exam}</td>
+        <td>${total}</td>
+        <td>${grade}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function addSubject() {
+    const subject = prompt("Enter subject name:");
+    const ca = parseInt(prompt("Enter CA score:"), 10);
+    const exam = parseInt(prompt("Enter Exam score:"), 10);
+
+    if (subject && !isNaN(ca) && !isNaN(exam)) {
+      subjects.push({ subject, ca, exam });
+      displaySubjects();
+    }
+  }
+
+  async function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+
+    const element = document.getElementById("result-sheet");
+    const canvas = await html2canvas(element);
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "pt", "a4");
+    pdf.addImage(imgData, "PNG", 20, 20, 555, 0);  // fit to width
+    pdf.save("result-sheet.pdf");
+  }
+
+  // Display subjects on load
+  displaySubjects();
+</script>
+
+</body>
+</html>
+</body>
+
+</html>

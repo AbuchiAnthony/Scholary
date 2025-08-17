@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students - Scholary</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 1rem;
+      background-color: #f4f4f4;
+    }
+    h2 {
+      display: inline-block;
+    }
+    button {
+      background-color: #82C9C4;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-left: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #6EBDB7;
+    }
+    .form-container.hidden {
+      display: none;
+    }
+    .form-container {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-top: 1rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.2rem;
+    }
+    .students-table {
+      margin-top: 2rem;
+      background-color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 0.7rem;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    .section-title {
+      margin-top: 2rem;
+    }
+    td a {
+      color: black;
+      cursor: pointer;
+    }
+    input{
+      font-size: 1rem;
+    }
+  input:focus {
+  outline: none; /* removes the default blue outline */
+  border-color: #6FB8B3; /* your new teal border */
+  box-shadow: 0 0 4px #6FB8B3; /* subtle glow */
+}
+  </style>
+</head>
+<body>
+
+  <h2>Students</h2>
+  <button id="addStudentBtn">+ Add Student</button>
+  <input type="text" id="searchInput" placeholder="Search students..." style="margin-top: 1rem; padding: 0.5rem; width: 50%;">
+  <label>Class:
+    <select id="filterClass">
+      <option>Select Class</option>
+      <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+      <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+    </select>
+  </label>
+
+  <!-- FORM -->
+  <div id="studentForm" class="form-container hidden">
+    <h3>Personal Details</h3>
+    <form id="studentDetailsForm">
+      <input type="hidden" id="editMode" value="false">
+      <input type="hidden" id="editingId" value="">
+      <label>First Name: <input type="text" id="firstName" required></label>
+      <label>Middle Name: <input type="text" id="middleName"></label>
+      <label>Last Name: <input type="text" id="lastName" required></label>
+      <label>Date of Birth: <input type="date" id="dob"></label>
+      <label>Gender:
+        <input type="radio" name="gender" value="Male" checked> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+      </label>
+      <label>Class:
+        <select id="classes">
+          <option>Select Class</option>
+          <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+          <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+        </select>
+      </label>
+      <label>Phone Number: <input type="tel" id="phone"></label>
+      <label>Blood Group:
+        <select id="bloodGroup">
+          <option>Select Blood Group</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+      </label>
+      <h3 class="section-title">Parent Details</h3>
+      <label>Parent Name: <input type="text" id="parentName" required></label>
+      <label>Parent Phone: <input type="tel" id="parentPhone"></label>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- TABLE -->
+  <div class="students-table">
+    <h3>Registered Students</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Full Name</th><th>DOB</th><th>Gender</th><th>Grade</th>
+          <th>Student ID</th><th>Phone</th><th>Parent</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentList"></tbody>
+    </table>
+  </div>
+
+</body>
+</html>

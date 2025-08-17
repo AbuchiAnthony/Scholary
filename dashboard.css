@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #F9F9F4;
+}
+span{
+  color: #82C9C4;
+}
+.dashboard {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  background-color: #CAE5E3;
+  padding: 1rem;
+  width: 200px;
+  height: 100vh;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+  color: #2C2C2C;
+  margin-bottom: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background: #B6D8D6;
+  color: #2C2C2C;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sidebar ul li:hover, .sidebar ul li.active {
+  background: #9FCFCA;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 0.2rem;
+}
+@media screen and (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    position: static;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
+@media screen and (max-width: 600px) {
+  input, select, label {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  h2, h3 {
+    font-size: 18px;
+  }
+
+  button {
+    padding: 0.4rem;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,66 @@
+body{
+	max-height: 100vh;
+    background-color: #EDEBE3;
+    font-family: Poppins, sans-serif;
+    margin:0;
+    padding: 0;
+}
+.container{
+ position: absolute;
+ top:50%;
+ left: 50%;
+ width: 90%;
+ transform: translate(-50%, -50%);
+ background: #FFFFFF; 
+ max-width: 400px;
+ text-align: center;
+ box-shadow: 0 8px 10px rgba(0,0,0,0.09);
+ padding: 2rem;
+}
+
+h1{
+    color: #1A1A1A;
+}
+
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+
+button{
+   background: #82C9C4;
+   color: #1A1A1A;
+   padding: 0.8rem;
+   border: none;
+   border-radius: 8px;
+   font-size: 1rem;
+   cursor: pointer;
+}
+
+ button:hover{
+    background-color: #B6D8D6;
+    transition: 0.3s ease;
+
+}
+input {
+  display: block;
+  width: 100%;
+  padding: 1rem; /* makes them bigger */
+  margin-bottom: 1.2rem; /* spacing between them */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+input:focus {
+  outline: none; /* removes the default blue outline */
+  border-color: #6FB8B3; /* your new teal border */
+  box-shadow: 0 0 4px #6FB8B3; /* subtle glow */
+}
+
+a{
+    text-decoration: none;
+    color: #6FB8B3;
+}
